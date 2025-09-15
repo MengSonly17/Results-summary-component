@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <title>Meng Sonly | Results summary component</title>
+</head>
+<body>
+    <div class="container">
+      <div class="card">
+        <div class="card-left">
+          <h5>Your Result</h5>
+          <div class="score-circle">
+            <span class="score-number">76</span>
+            <span class="score-out-of">of 100</span>
+          </div>
+          <h3>Great</h3>
+          <p>You scored higher than 65% of the people who have taken these tests.</p>
+        </div>
+        <div class="card-right">
+          <h3>Summary</h3>
+          <div class="summary-list">
+            <!-- Summary items will be dynamically inserted here -->
+          </div>
+          <button type="button" class="continue-button">Continue</button>
+      </div>
+    </div>
+
+    <script>
+      const boxItem = document.querySelector('.summary-list') ?? 'No element found';
+
+      console.log(boxItem); 
+
+      let item = "";
+      let sum = 0;
+
+      async function fetchData() {
+        const res = await fetch('./data.json');
+        if(!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        const data = await res.json(); 
+
+        data.forEach( e => {
+          item += `<div class="summary-item reaction" style="background-color: ${e.backgroundColor};">
+              <div class="item-info" style="color: ${e.color};">
+                <img src="${e.icon}" alt="Reaction Icon" class="item-icon">
+                <span class="item-category">${e.category}</span>
+              </div>
+              <div class="item-score">
+                <span class="score-value">${e.score}</span>
+                <span class="score-out-of"> / 100</span>
+              </div> 
+            </div>`;
+          sum += e.score;
+        } );
+        
+        document.querySelector('.score-number').innerText = Math.round(sum / 4);
+        boxItem.innerHTML = item;
+      } 
+
+      fetchData();
+
+    </script>
+</body>
+</html>
